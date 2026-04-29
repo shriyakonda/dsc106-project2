@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <title>Project 2 Report</title>
+        <style>
+            :root {
+                --color-neutral-95: hsl(220 10% 95%);
+                --color-neutral-90: hsl(220 10% 90%);
+                --color-neutral-80: hsl(220 10% 80%);
+                --color-neutral-70: hsl(220 10% 70%);
+                --color-neutral-60: hsl(220 10% 60%);
+                --color-neutral-50: hsl(220 10% 50%);
+                --color-neutral-40: hsl(220 10% 40%);
+                --color-neutral-30: hsl(220 10% 30%);
+                --color-neutral-20: hsl(220 10% 20%);
+                --color-neutral-10: hsl(220 10% 10%);
+            }
+
+            html {
+                font: 100%/1.5 system-ui;
+                counter-reset: figure;
+                background: var(--color-neutral-95);
+                max-width: min(75vw, 80em);
+                margin: 0 auto;
+            }
+
+            h1, h2, h3, h4, h5, h6 {
+                line-height: 1.1;
+                font-weight: 600;
+                text-wrap: balance;
+            }
+
+            h1, h2 {
+                border-bottom: 1px solid var(--color-neutral-80);
+                padding-bottom: 0.2em;
+            }
+
+            h1 {
+                margin-block: 1em 0.5rem;
+                font-size: clamp(2.5em, 150% + 2vh + 2vw, 10vmin);
+                font-weight: 800;
+
+                small {
+                    display: block;
+                    width: fit-content;
+                    padding: 0.2em 0.5em;
+                    margin-inline: auto;
+                    color: white;
+                    background: var(--color-neutral-40);
+                    font-size: 40%;
+                    text-transform: uppercase;
+                    white-space: nowrap;
+                }
+            }
+
+            h2 {
+                font-size: 180%;
+                color: var(--color-neutral-30);
+            }
+
+            h3 { font-size: 130%; }
+
+            ul, ol { padding-inline-start: 2em; }
+
+            li {
+                &::marker { color: var(--color-neutral-40); }
+                + li { margin-top: 0.2em; }
+            }
+
+            header {
+                padding-block: 1em;
+                text-align: center;
+            }
+
+            main {
+                background: white;
+                color: var(--color-neutral-20);
+                border-radius: 1rem;
+                padding: 0.1rem 2rem;
+            }
+
+            figure {
+                margin: 1em 0;
+                padding: 0.5rem;
+                margin-inline: -0.5em;
+                border: 1px solid var(--color-neutral-80);
+                box-shadow: 0 0.1em 0.2em var(--color-neutral-95);
+                text-align: center;
+                background: white;
+
+                > figcaption {
+                    font: 500 75% var(--font-sans);
+                    background: var(--color-neutral-95);
+                    padding: 0.5rem;
+                    margin: -0.5rem;
+                    margin-top: 0.5rem;
+                    counter-increment: figure;
+                    text-align: left;
+
+                    &::before {
+                        content: "Figure " counter(figure) ": ";
+                        font-weight: bold;
+                        color: var(--color-neutral-40);
+                    }
+                }
+            }
+        </style>
+    </head>
+
+    <body>
+        <header>
+            <h1>
+                <small>Project 2</small>
+                Persuasive or Deceptive Visualization?
+            </h1>
+            <p><strong>Shourya Kulkarni</strong> - <em>sdkulkarni@ucsd.edu</em> &nbsp;|&nbsp;
+               <strong>Anna Rosenbaum</strong> - <em>anrosenbaum@ucsd.edu</em> &nbsp;|&nbsp;
+               <strong>Shriya Konda</strong> - <em>skonda@ucsd.edu</em></p>
+        </header>
+
+        <main>
+            <h2>Proposition: Republican-leaning states leave women without access to abortion, which forces more residents to cross state lines for abortion care than Democratic states.</h2>
+
+            <section>
+                <h3>FOR the Proposition</h3>
+
+                <figure>
+                    <img src="for1.png" alt="Stacked bar chart" />
+                    <figcaption>States binned into access tiers using the Access Burden Index (composite of travel rate, clinic coverage, and clinic change). Bars show % of each party's states per tier.</figcaption>
+                </figure>
+
+                <figure>
+                    <img src="for2.png" alt="Dot plot" />
+                    <figcaption>Access Burden Index combines out-of-state travel rate, share of women without a nearby clinic, and clinic loss since 2017. Dot size = clinic loss 2017-2020.</figcaption>
+                </figure>
+
+                <p>Design Decisions and Rationale:</p>
+
+                <ul>
+                    <li><strong>[Score: 1.5]</strong> Creating the Access Burden Index (ABI), which is a composite score averaging three normalized metrics. We gave it a score of 1.5 since combining out-of-state travel rate, % of women without a nearby clinic, and clinic loss since 2017 into one index gives a more complete picture of access. This worked well because it is harder to dismiss as compared to having one measure in isolation. We considered using just out-of-state travel as a metric but that felt too narrow, since this captures multiple dimensions of the problem.</li>
+
+                    <li><strong>[Score: 1]</strong> Normalizing the bars to 100% so Republican (30 states) and Democrat (21 states) are visually comparable. We gave it a score of 1 because it is a fair design choice that lets readers compare proportions directly despite the groups being different sizes. It makes the 23% severely restricted share of Republican states look glaring next to 0% for Democrats, which is persuasive and also accurate. We considered using raw counts but that would have been misleading given the unequal group sizes.</li>
+
+                    <li><strong>[Score: 2]</strong> Annotating directly that "7 of 30 Republican states classified as severely restricted" vs "0 of 21 Democrat states." We gave it a score of 2 because giving the reader the raw counts alongside percentages is fully transparent and represents numbers accurately. This worked extremely well because the 0 vs 7 contrast is striking on its own. We considered leaving only the percentages but the raw counts make the point more concrete.</li>
+
+                    <li><strong>[Score: 1.5]</strong> We used dual encoding, where the dot position encodes ABI score and dot size encodes clinic loss. We gave this a score of 1.5 because this communicates two variables simultaneously without cluttering the chart. It gives careful readers more information and reinforces the argument that Republican states are worse on multiple dimensions at once. We considered separate charts for each variable but felt the dual encoding made the cumulative burden more visible in one view.</li>
+
+                    <li><strong>[Score: -0.5]</strong> Clipping clinic change to negatives only so dot size reflects losses not gains. We gave this a score of -0.5 because this means that states that gained clinics don't show up as notably large dots, keeping attention on the states that lost access. It is a mild data transformation choice that emphasizes worse outcomes. We considered showing gains and losses equally but found it clouded the story we were trying to tell.</li>
+
+                    <li><strong>[Score: 2]</strong> Annotating the 3 worst states with specific data points. We gave this a score of 2. This is because calling out South Dakota (64% traveled out of state, 76% of women lack nearby clinic) and others with real numbers grounds the visualization in concrete facts rather than just visual patterns. This was the most effective earnest technique because it is data that is transparently labeled, which makes it impossible to dismiss. We considered annotating more states but too many labels would clutter the chart.</li>
+                </ul>
+            </section>
+
+            <section>
+                <h3>AGAINST the Proposition</h3>
+
+                <figure>
+                    <img src="against1.png" alt="Scatter plot" />
+                    <figcaption>Each dot is a state. Dot size reflects total state population. Abortion clinics per 100k women of reproductive age (log scale). Source: Guttmacher Institute (2020). Political leaning: 2020 presidential election results.</figcaption>
+                </figure>
+
+                <figure>
+                    <img src="against2.png" alt="Heatmap" />
+                    <figcaption>Cells show the % of states in each region-party group rated "Severely Restricted" by Access Burden Index. Note: States with single-provider reporting excluded (n=2).</figcaption>
+                </figure>
+
+                <p>Design Decisions and Rationale:</p>
+
+                <ul>
+                    <li><strong>[Score: -2]</strong> Switching the metric to clinics per 100K women instead of out-of-state travel rate. We gave this a score of -2. This reframes the question around a measure that is more influenced by population density than policy, which makes the partisan gap harder to see. This worked well because clinic density is a legitimate metric so it doesn't feel as obvious of a trick. We considered keeping out-of-state travel as the metric but it showed the partisan gap too clearly. So, switching the metric gave us more room to argue the geographic story.</li>
+
+                    <li><strong>[Score: -2]</strong> Using a log scale on the y-axis. We gave this a score of -2. The log scale compresses the visual distance between Republican and Democrat states, which makes the disparity look smaller than it actually is. This was very effective because most readers don't look at axis scales too closely. We considered a linear scale but it made the gap between parties too obvious, which would possibly undermine the deceptive argument.</li>
+
+                    <li><strong>[Score: -1.5]</strong> Drawing a trend line with the state population on the x-axis. We gave this a score of -1.5. This directs the reader to conclude that clinic availability is just a function of how big a state is rather than what policies it has. It works because there is a real correlation between population and clinic count, which makes the argument feel credible. We considered not including a trend line but without it, the partisan clustering would be more visible.</li>
+
+                    <li><strong>[Score: -2]</strong> Excluding Missouri and Mississippi (the two worst Republican states) with a small footnote. We gave this a score of -2. These are the states with the highest burden in the dataset, and removing them makes Republican states look less uniformly bad. The footnote ("states with single-provider reporting excluded, n=2") is disclosed but yet easy to miss. We considered keeping them in but their extreme values made the regional framing collapse entirely.</li>
+
+                    <li><strong>[Score: -1.5]</strong> Grouping states by geographic region instead of party. We gave this a score of -1.5. Organizing by Northeast/South/Midwest/West implies that where a state is located matters more than what party runs it. This worked because there is a real regional pattern, but it hides that Democratic states in every region show 0% severely restricted while Republican ones don't. We considered grouping by party directly but that would immediately reveal the partisan pattern we were trying to obscure.</li>
+
+                    <li><strong>[Score: -1.5]</strong> Title framing geography as the explanation. We gave this a score of -1.5. "Regional geography explains abortion access patterns across both parties" tells the reader what to conclude before they look at the cells. This was effective because it sounds like a neutral and analytical observation. We considered a more neutral title but found that the framing did significant persuasive work without feeling very slanted.</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2>Final Reflection</h2>
+                <p>By analyzing both sides of a proposition, we were able to see firsthand the fine line between acceptable persuasion versus a misleading figure, and what constitutes ethical analysis and visualization. When we started this project, we thought the "for" side would be the easiest to do. We assumed that persuading a reader to believe something that was already true would be more straightforward than persuading a reader to believe something that wasn't true because the data clearly supported our proposition. However, this turned out to be only half true. While building the "for" visualizations, we were forced to make a lot more judgment calls than we initially expected. Even after creating the Access Burden Index, we still had to decide what to put into it, what defines each tier, and how to handle certain tricky cases such as clipping the clinic to show only losses. Some of those choices shaped the story differently, and scored as deceptive via our own scale. That was the first surprise we had while doing this project; even when the data is on your side, you still make decisions that nudge the reader to be more inclined to agree with your proposition.</p>
+
+                <p>On the other hand, the "against" side was indeed harder, but in a different way. techniques like using a log scale or excluding Missouri and Mississippi with a footnote are all standard ways of things you'd see in a normal statistics class or research paper, however, we picked them specifically because they deliberately hid the partisan gap, not because they made the data clearer. In most cases, deception in a data visualization doesn't usually come from one obvious lie. It comes from many defensible choices that all happened to push the reader in the same direction. Our regional heat map is a good example of this. We use this data specifically because it covers up the role of party and hides that because grouping states by region is a fair way to analyze the data.</p>
+
+                <p>This changed how we think about ethical visualization. We realized it's not really dependent on whether or not a technique is "allowed" or "wrong", because most of the deceptive techniques we used are normal tools. It's more so about the way that the tools are used, and the context in which they are being used in. Does the technique hide a certain important factor? Does it underscore another? Are you trying to help the reader see what's in the data, or trying to lead them somewhere regardless of what the data says? the question we ended up asking ourselves to decide if a visualization is deceptive or not is if a reader saw every choice we made out plainly, would they feel misled? If so, we would consider visualization to be deceptive. Overall, we realized two things by doing this project. The difference between persuasive and deceptive design is that persuasive design highlights what's actually there, deceptive design uses the same tool to hide what's also there.</p>
+            </section>
+        </main>
+    </body>
+</html>
